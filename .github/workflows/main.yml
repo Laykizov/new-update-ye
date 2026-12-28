@@ -1,0 +1,29 @@
+name: build
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip
+        run: unzip -q thewatchers_3.0.zip
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Build
+        working-directory: thewatchers
+        run: gradle build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thewatchers-jar
+          path: thewatchers/build/libs/*.jar
